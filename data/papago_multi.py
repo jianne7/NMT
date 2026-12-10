@@ -49,14 +49,6 @@ def get_logger(name: str, file_path: str, stream=False) -> logging.RootLogger:
 
 
 def make_directory(directory: str) -> str:
-    """경로가 없으면 생성
-    Args:
-        directory (str): 새로 만들 경로
-
-    Returns:
-        str: 상태 메시지
-    """
-
     try:
         if not os.path.isdir(directory):
             os.makedirs(directory)
@@ -159,10 +151,10 @@ def clean_lng(sentence, unicode):
 
 def get_translated(src_text, tgt_lang, logger):
     url = "https://naveropenapi.apigw.ntruss.com/nmt/v1/translation"
-    client_id = "uxb026vbjn"
-    client_secret = "OQvVVjw61mX4p1ZSYzWuW4Kh0ridOKrKgoGn9GL0"
+    client_id = "ID"
+    client_secret = "SECRET"
     header = {"X-NCP-APIGW-API-KEY-ID" : client_id,
-            "X-NCP-APIGW-API-KEY" : client_secret}
+              "X-NCP-APIGW-API-KEY" : client_secret}
 
     data = {'text' : src_text,
             'source' : 'ko',
